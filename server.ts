@@ -2459,10 +2459,26 @@ async function startServer() {
 
   if (isProd) {
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
+    const distIndexPath = path.join(distDir, 'index.html');
+    if (fs.existsSync(distIndexPath)) {
+      app.use(express.static(distDir));
+      app.get('*', (_req, res) => {
+        res.sendFile(distIndexPath);
+      });
+    } else {
+      console.log('Frontend dist/index.html not found; running in API-only mode.');
+      app.get('/', (_req, res) => {
+        res.status(200).json({
+          service: 'avezqario-api',
+          status: 'ok',
+          mode: 'api-only',
+          health: '/api/health',
+        });
+      });
+      app.use((_req, res) => {
+        res.status(404).json({ error: 'Not found' });
+      });
+    }
   } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
