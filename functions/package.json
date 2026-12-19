@@ -1,0 +1,17 @@
+{
+  "name": "avezqario-functions",
+  "description": "AVEZQARIO Admin Authentication & Email OTP Cloud Functions",
+  "scripts": {
+    "test": "node --test otpService.test.js globalService.test.js",
+    "generate-secret": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\""
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.2.0"
+  },
+  "private": true
+}

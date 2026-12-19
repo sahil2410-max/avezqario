@@ -1,0 +1,6 @@
+{
+  "name": "AVEZQARIO — Built Different. Worn Different.",
+  "description": "Luxury Indian streetwear storefront featuring heavyweight oversized tees, graphic prints, and French terry hoodies with secure accounts, Razorpay checkout, and store administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

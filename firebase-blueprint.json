@@ -1,0 +1,890 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile stored under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Saved domestic or international shipping address belonging to a customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 22,
+          "pattern": "^[+0-9\\s\\-()]{8,22}$"
+        },
+        "line1": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "line2": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "country": {
+          "type": "string",
+          "enum": ["IN", "US", "GB", "CA", "AU", "AE"]
+        },
+        "countryName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "pinCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^[A-Za-z0-9\\s\\-/]{2,16}$"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "label", "fullName", "phone", "line1", "city", "state", "pinCode", "isDefault", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Streetwear product collection category.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "sortOrder": {
+          "type": "integer"
+        }
+      },
+      "required": ["id", "name", "slug", "description", "sortOrder"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "AVEZQARIO catalog garment with variants, pricing in INR, and per-size inventory.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "categoryName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "gsm": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fit": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "regularPrice": {
+          "type": "number"
+        },
+        "salePrice": {
+          "type": "number"
+        },
+        "compareAtPrice": {
+          "type": "number"
+        },
+        "countryPricing": {
+          "type": "object"
+        },
+        "images": {
+          "type": "array"
+        },
+        "sizes": {
+          "type": "array"
+        },
+        "colors": {
+          "type": "array"
+        },
+        "inventory": {
+          "type": "object"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "isNewArrival": {
+          "type": "boolean"
+        },
+        "isBestSeller": {
+          "type": "boolean"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "customFaq": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "slug", "sku", "categoryId", "categoryName", "description", "regularPrice", "images", "sizes", "colors", "inventory", "available", "isNewArrival", "isBestSeller", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Persisted shopping bag line item belonging to an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "productSlug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "size": {
+          "type": "string",
+          "enum": ["XS", "S", "M", "L", "XL", "XXL"]
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "productId", "productName", "productSlug", "sku", "image", "size", "color", "unitPrice", "quantity", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist product reference for a customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "productId", "addedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record supporting INR and approved international currencies, duties, and shipping tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 22,
+          "pattern": "^[+0-9\\s\\-()]{8,22}$"
+        },
+        "shippingAddress": {
+          "type": "object"
+        },
+        "itemsCount": {
+          "type": "integer"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD", "GBP", "CAD", "AUD", "AED"]
+        },
+        "isInternational": {
+          "type": "boolean"
+        },
+        "shippingCountry": {
+          "type": "string",
+          "enum": ["IN", "US", "GB", "CA", "AU", "AE"]
+        },
+        "shippingCountryName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "exchangeRate": {
+          "type": "number"
+        },
+        "fxMarginPercent": {
+          "type": "number"
+        },
+        "inrSubtotal": {
+          "type": "number"
+        },
+        "inrShippingFee": {
+          "type": "number"
+        },
+        "inrTax": {
+          "type": "number"
+        },
+        "inrDuty": {
+          "type": "number"
+        },
+        "inrTotalAmount": {
+          "type": "number"
+        },
+        "dutyMode": {
+          "type": "string",
+          "enum": ["DDU", "DDP"]
+        },
+        "dutyAmount": {
+          "type": "number"
+        },
+        "courierName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "awbCode": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "shipmentStatus": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "exportDocRef": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "hsnCode": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "paymentGateway": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["razorpay", "cod", "bank_transfer", "upi"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "pending", "failed", "refunded"]
+        },
+        "razorpayOrderId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "razorpayPaymentId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["placed", "pending", "confirmed", "processing", "packed", "shipped", "out_for_delivery", "delivered", "cancelled", "refunded"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerEmail", "customerPhone", "shippingAddress", "itemsCount", "subtotal", "shippingFee", "totalAmount", "currency", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item stored inside /orders/{orderId}/items/{itemId}.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "size": {
+          "type": "string",
+          "enum": ["XS", "S", "M", "L", "XL", "XXL"]
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "inrUnitPrice": {
+          "type": "number"
+        },
+        "pricingSource": {
+          "type": "string",
+          "enum": ["manual", "fx_fallback"]
+        },
+        "quantity": {
+          "type": "integer"
+        }
+      },
+      "required": ["orderId", "productId", "productName", "sku", "image", "size", "color", "unitPrice", "quantity"]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter subscription entry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Explicit admin access record under /admins/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Public customer product review on PDP without exposing reviewer email PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "content": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "mediaUrls": {
+          "type": "array"
+        },
+        "mediaTypes": {
+          "type": "array"
+        },
+        "verifiedBuyer": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "hidden"]
+        },
+        "helpfulCount": {
+          "type": "integer"
+        },
+        "adminReply": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "adminReplyAt": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "productId", "productName", "rating", "title", "content", "displayName", "mediaUrls", "mediaTypes", "verifiedBuyer", "status", "helpfulCount", "createdAt", "updatedAt"]
+    },
+    "ReviewContact": {
+      "title": "ReviewContact",
+      "description": "Private reviewer email contact isolated for admin review moderation only.",
+      "type": "object",
+      "properties": {
+        "reviewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["reviewId", "productId", "displayName", "email", "createdAt"]
+    },
+    "NavigationConfig": {
+      "title": "NavigationConfig",
+      "description": "Dynamic storefront header and dropdown menu tree stored under /navigation/{configId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"]
+        },
+        "version": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array"
+        },
+        "publishedItems": {
+          "type": "array"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "status", "version", "items", "publishedItems", "updatedAt"]
+    },
+    "PdpFaqConfig": {
+      "title": "PdpFaqConfig",
+      "description": "Global PDP Accordion FAQ items and customization settings stored under /pdpFaqConfig/{configId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"]
+        },
+        "version": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array"
+        },
+        "publishedItems": {
+          "type": "array"
+        },
+        "style": {
+          "type": "object"
+        },
+        "publishedStyle": {
+          "type": "object"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "enabled", "status", "version", "items", "publishedItems", "style", "publishedStyle", "updatedAt"]
+    },
+    "GlobalSellingConfig": {
+      "title": "GlobalSellingConfig",
+      "description": "International markets, FX conversion rules, shipping provider, duty mode, and Indian export compliance config under /globalSellingConfig/{configId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "internationalEnabled": {
+          "type": "boolean"
+        },
+        "defaultCountry": {
+          "type": "string",
+          "enum": ["IN", "US", "GB", "CA", "AU", "AE"]
+        },
+        "pricingMode": {
+          "type": "string",
+          "enum": ["manual_with_fx_fallback", "manual_only"]
+        },
+        "autoDetectCountry": {
+          "type": "boolean"
+        },
+        "fxMarginPercent": {
+          "type": "number"
+        },
+        "roundingRule": {
+          "type": "string",
+          "enum": ["none", "nearest_1", "0.99", "0.95", "nearest_5"]
+        },
+        "activeDutyMode": {
+          "type": "string",
+          "enum": ["DDU", "DDP"]
+        },
+        "dutyDisclosureText": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "shippingProvider": {
+          "type": "string",
+          "enum": ["manual_rates", "shiprocket_x"]
+        },
+        "markets": {
+          "type": "object"
+        },
+        "rates": {
+          "type": "object"
+        },
+        "exportDocs": {
+          "type": "object"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "internationalEnabled", "defaultCountry", "fxMarginPercent", "roundingRule", "activeDutyMode", "dutyDisclosureText", "shippingProvider", "markets", "rates", "exportDocs", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile isolated to owner or admin."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "Saved customer shipping addresses."
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Authenticated customer shopping bag items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer saved wishlist products."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public storefront categories managed by admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public product catalog managed by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated to owning user or admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Normalized order line items governed by parent order ownership."
+    },
+    "/subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/Subscriber" },
+      "description": "Drop notification newsletter subscribers."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Store admin RBAC registry."
+    },
+    "/productReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Public customer product reviews on PDPs."
+    },
+    "/reviewContacts/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewContact" },
+      "description": "Private reviewer email addresses restricted to administrators."
+    },
+    "/navigation/{configId}": {
+      "schema": { "$ref": "#/entities/NavigationConfig" },
+      "description": "Dynamic storefront navigation bar configuration managed by admins."
+    },
+    "/pdpFaqConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PdpFaqConfig" },
+      "description": "Global PDP FAQ accordion items and style configuration managed by admins."
+    },
+    "/globalSellingConfig/{configId}": {
+      "schema": { "$ref": "#/entities/GlobalSellingConfig" },
+      "description": "Global selling markets, FX settings, shipping rules, and Indian export compliance configuration managed by admins."
+    }
+  }
+}
