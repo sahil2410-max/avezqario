@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: avezqario-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install --include=dev
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DISABLE_FILE_UPLOADS
+        value: "true"
+      - key: APP_URL
+        value: https://avezqario.vercel.app
+      - key: ALLOWED_FRONTEND_ORIGINS
+        value: https://avezqario.vercel.app
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: OTP_SECRET
+        sync: false
+      - key: ADMIN_SETUP_TOKEN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { signInWithCustomToken, type User } from 'firebase/auth';
 import { auth, configureAuthPersistence } from '../lib/firebase';
+import { apiUrl } from '../lib/apiBase';
 import {
   getCustomerPasswordChecks,
   getFriendlyAuthError,
@@ -276,7 +277,7 @@ export function CustomerAuthPanel({
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/auth/register/send-otp', {
+      const res = await fetch(apiUrl('/api/auth/register/send-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -323,7 +324,7 @@ export function CustomerAuthPanel({
     setFieldErrors({});
     setSubmitting(true);
     try {
-      const res = await fetch('/api/auth/register/verify-otp', {
+      const res = await fetch(apiUrl('/api/auth/register/verify-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -360,7 +361,7 @@ export function CustomerAuthPanel({
     setInfoMessage('');
     setSubmitting(true);
     try {
-      const res = await fetch('/api/auth/register/resend-otp', {
+      const res = await fetch(apiUrl('/api/auth/register/resend-otp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ challengeId: otpChallengeId }),

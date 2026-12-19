@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { apiUrl } from './lib/apiBase';
 import { MessageCircle } from 'lucide-react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
@@ -274,7 +275,7 @@ export default function App() {
 
   const refreshAdminSession = useCallback(async () => {
     try {
-      const res = await fetch('/api/admin/auth/session', {
+      const res = await fetch(apiUrl('/api/admin/auth/session'), {
         credentials: 'include',
         cache: 'no-store',
       });
@@ -552,7 +553,7 @@ export default function App() {
     let active = true;
     const loadServerGlobalConfig = async () => {
       try {
-        const res = await fetch('/api/global/config', { cache: 'no-store' });
+        const res = await fetch(apiUrl('/api/global/config'), { cache: 'no-store' });
         if (!res.ok) return;
         const data = (await res.json()) as {
           config?: Partial<GlobalSellingConfig>;
@@ -620,7 +621,7 @@ export default function App() {
     let cancelled = false;
     const detectCountry = async () => {
       try {
-        const res = await fetch('/api/global/detect-country', { cache: 'no-store' });
+        const res = await fetch(apiUrl('/api/global/detect-country'), { cache: 'no-store' });
         if (!res.ok) return;
         const data = (await res.json()) as {
           countryCode?: string;

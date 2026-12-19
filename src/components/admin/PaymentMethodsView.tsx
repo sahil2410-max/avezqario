@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { apiUrl } from '../../lib/apiBase';
 import { AlertCircle, CheckCircle2, CreditCard, Landmark, Save, ShieldCheck, Smartphone, Truck } from 'lucide-react';
 import type { CurrencyCode, PaymentMethodSettings, SiteSettings } from '../../types';
 import { DEFAULT_SITE_SETTINGS } from '../../data/defaultSettings';
@@ -36,7 +37,7 @@ export function PaymentMethodsView({ siteSettings, onSaveSiteSettings }: Payment
   }, [siteSettings]);
 
   useEffect(() => {
-    fetch('/api/payments/config')
+    fetch(apiUrl('/api/payments/config'))
       .then((res) => res.json())
       .then((data: ServerPaymentStatus) => setServerStatus(data))
       .catch(() =>

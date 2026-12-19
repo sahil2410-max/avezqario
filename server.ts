@@ -406,6 +406,31 @@ function isSafeString(val: unknown, min = 1, max = 200): val is string {
   return typeof val === 'string' && val.trim().length >= min && val.trim().length <= max;
 }
 
+function getAllowedFrontendOrigins(): Set<string> {
+  const allowed = new Set<string>();
+  const addOrigin = (raw?: string) => {
+    if (!raw) return;
+    for (const part of raw.split(',')) {
+      const trimmed = part.trim().replace(/\/+$/, '');
+      if (!trimmed) continue;
+      try {
+        allowed.add(new URL(trimmed).origin);
+      } catch {
+        // ignore invalid origin entry
+      }
+    }
+  };
+  addOrigin(process.env.APP_URL);
+  addOrigin(process.env.ALLOWED_FRONTEND_ORIGINS);
+  addOrigin(process.env.ALLOWED_ADMIN_ORIGINS);
+  if (process.env.NODE_ENV !== 'production') {
+    allowed.add('http://localhost:3000');
+    allowed.add('http://127.0.0.1:3000');
+    allowed.add('http://localhost:5173');
+  }
+  return allowed;
+}
+
 const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
@@ -414,6 +439,32 @@ app.use((_req, res, next) => {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
+// Strict origin-allowlisted CORS for cross-origin Vercel frontend -> Render backend.
+// Never uses wildcard "*" on authenticated endpoints.
+app.use('/api', (req, res, next) => {
+  const origin = typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+  if (origin) {
+    const allowed = getAllowedFrontendOrigins();
+    if (allowed.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        'Content-Type, Authorization, X-Requested-With, X-Admin-Setup-Token',
+      );
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    } else if (req.method === 'OPTIONS') {
+      res.status(403).json({ error: 'Origin not allowed by CORS policy.' });
+      return;
+    }
+  }
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
   next();
 });
 app.use(express.json({ limit: '1mb' }));
@@ -2282,6 +2333,10 @@ app.post('/api/payments/verify', requireAuth, async (req: AuthRequest, res: Resp
   });
 });
 
+function areFileUploadsDisabled(): boolean {
+  return String(process.env.DISABLE_FILE_UPLOADS || '').trim().toLowerCase() === 'true';
+}
+
 // Admin-protected image upload endpoint (requires verified Admin OTP session)
 app.post(
   '/api/uploads/image',
@@ -2289,6 +2344,13 @@ app.post(
   (req: AuthRequest, res: Response) => {
     if (!verifyAdminCsrf(req)) {
       res.status(403).json({ error: 'Cross-origin request blocked.' });
+      return;
+    }
+    if (areFileUploadsDisabled()) {
+      res.status(503).json({
+        error: 'Product image uploads are temporarily disabled on this zero-cost pilot deployment because persistent object storage is not configured.',
+        code: 'UPLOADS_DISABLED',
+      });
       return;
     }
     upload.single('image')(req, res, (err: unknown) => {
@@ -2324,6 +2386,13 @@ app.post(
 
 // Public customer review photo/video upload endpoint (rate-limited + strict MIME, magic-byte & path guards)
 app.post('/api/reviews/upload', (req: Request, res: Response) => {
+  if (areFileUploadsDisabled()) {
+    res.status(503).json({
+      error: 'Review media uploads are temporarily disabled on this zero-cost pilot deployment because persistent object storage is not configured.',
+      code: 'UPLOADS_DISABLED',
+    });
+    return;
+  }
   const clientIp = getRequestClientIp(req);
   const now = Date.now();
   if (now >= reviewUploadGlobalBucket.resetAt) {
@@ -2403,9 +2472,21 @@ async function startServer() {
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, HOST, () => {
+  const server = app.listen(PORT, HOST, () => {
     console.log(`AVEZQARIO server listening on http://${HOST}:${PORT}`);
   });
+
+  const shutdown = (signal: string) => {
+    console.log(`Received ${signal}. Closing AVEZQARIO server gracefully...`);
+    server.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => {
+      process.exit(1);
+    }, 10_000).unref();
+  };
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 startServer().catch((error) => {

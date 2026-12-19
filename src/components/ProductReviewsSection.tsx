@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { apiUrl } from '../lib/apiBase';
 import {
   CheckCircle2,
   Loader2,
@@ -171,7 +172,7 @@ export function ProductReviewsSection({
       for (const file of files.slice(0, remaining)) {
         const formData = new FormData();
         formData.append('media', file);
-        const res = await fetch('/api/reviews/upload', {
+        const res = await fetch(apiUrl('/api/reviews/upload'), {
           method: 'POST',
           body: formData,
         });

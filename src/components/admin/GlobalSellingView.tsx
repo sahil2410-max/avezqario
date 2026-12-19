@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { apiUrl } from '../../lib/apiBase';
 import {
   AlertCircle,
   CheckCircle2,
@@ -83,7 +84,7 @@ export function GlobalSellingView({
   }, [config]);
 
   useEffect(() => {
-    fetch('/api/payments/config')
+    fetch(apiUrl('/api/payments/config'))
       .then((res) => res.json())
       .then((data) => setRzpDiag(data as RazorpayDiagnostic))
       .catch(() => null);
@@ -104,7 +105,7 @@ export function GlobalSellingView({
   const handleSyncRates = async () => {
     setSyncingRates(true);
     try {
-      const res = await fetch('/api/global/rates?force=1');
+      const res = await fetch(apiUrl('/api/global/rates?force=1'));
       const data = await res.json();
       if (!res.ok || !data.rates) {
         throw new Error(data.error || 'Could not fetch live exchange rates.');

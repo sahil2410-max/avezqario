@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { apiUrl } from '../lib/apiBase';
 import { AlertCircle, ArrowLeft, Globe, Lock, ShieldAlert, Truck } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type {
@@ -214,7 +215,7 @@ export function CheckoutView({
   const fmt = (val: number) => formatCurrencyPrice(val, breakdown.currency);
 
   useEffect(() => {
-    fetch('/api/payments/config')
+    fetch(apiUrl('/api/payments/config'))
       .then((res) => res.json())
       .then((data: RazorpayConfig) => setPaymentConfig(data))
       .catch(() =>
@@ -288,7 +289,7 @@ export function CheckoutView({
       setLoadingShippingQuote(true);
       setShippingQuoteWarning('');
       try {
-        const res = await fetch('/api/shipping/quote', {
+        const res = await fetch(apiUrl('/api/shipping/quote'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

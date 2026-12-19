@@ -24,6 +24,7 @@ import {
   getDocFromServer,
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { apiUrl } from './apiBase';
 import {
   normalizeEmailAddress,
   validateCustomerPasswordStrength,
@@ -232,7 +233,7 @@ export async function authFetch(input: string, init: RequestInit = {}): Promise<
   if (typeof init.body === 'string' && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  return fetch(input, { ...init, headers });
+  return fetch(apiUrl(input), { ...init, headers });
 }
 
 export async function adminFetch(input: string, init: RequestInit = {}): Promise<Response> {
@@ -241,7 +242,7 @@ export async function adminFetch(input: string, init: RequestInit = {}): Promise
   if (typeof init.body === 'string' && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  return fetch(input, {
+  return fetch(apiUrl(input), {
     ...init,
     credentials: 'include',
     headers,
